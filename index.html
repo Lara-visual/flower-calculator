@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор стоимости букета — Цветочная история</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">Салон «Цветочная история» · Москва</p>
+      <h1>Калькулятор стоимости букета</h1>
+      <p class="lead">Соберите букет из нескольких видов цветов и зелени — и сразу увидите цену с расшифровкой.</p>
+      <div class="data-bar">
+        <p class="hint">Цены указаны условно. Загрузите актуальный прайс, чтобы пересчитать.</p>
+        <div class="data-actions">
+          <input type="file" id="dataFile" accept=".xlsx,.xls,.csv" hidden>
+          <button type="button" id="loadData" class="small-btn">Загрузить данные</button>
+          <button type="button" id="resetData" class="small-btn ghost">Сбросить данные</button>
+        </div>
+      </div>
+      <p id="dataStatus" class="data-status" role="status" hidden></p>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">1</span> Цветы</h2>
+          <button type="button" class="link-btn" id="addFlower">+ Добавить цветок</button>
+        </div>
+        <div class="filter-bar">
+          <div class="chips">
+            <button type="button" class="filter-chip is-active" data-mode="all">Все</button>
+            <button type="button" class="filter-chip" data-mode="discount">Со скидкой</button>
+          </div>
+        </div>
+        <div id="flowerRows" class="rows"></div>
+        <p class="micro">Минимальный заказ — 3 цветка по сумме всех строк.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">2</span> Зелень</h2>
+          <button type="button" class="link-btn" id="addGreen">+ Добавить зелень</button>
+        </div>
+        <div id="greenRows" class="rows"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">3</span> Упаковка</h2>
+        </div>
+        <div id="packagingOptions" class="options"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">4</span> Лента</h2>
+        </div>
+        <div id="ribbonOptions" class="options"></div>
+        <p class="micro">С дизайнерской и премиальной упаковкой премиум-лента входит в стоимость.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">5</span> Открытка</h2>
+        </div>
+        <div id="cardOptions" class="options"></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="calculate" class="primary">Посчитать</button>
+        <button type="button" id="reset" class="secondary">Сбросить</button>
+      </div>
+
+      <div id="validation" class="message" role="alert" hidden></div>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <div class="result-head">
+          <span>Стоимость букета</span>
+          <strong id="total"></strong>
+        </div>
+        <ul id="breakdown" class="breakdown"></ul>
+      </section>
+    </main>
+
+    <footer>
+      Расчёт: цветы с учётом акции + зелень + упаковка + открытка + сборка. Округление до целых рублей.
+    </footer>
+  </div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="calculator-data.js"></script>
+  <script src="load-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
